@@ -95,3 +95,119 @@ variables['njet']  = {
 #
 #
 
+variables['lowestqgl_ptj1'] = {
+        'name': 'LowestQGLJet_pt1',
+        'range': (100,10,100),
+        'xaxis': 'p_{T} 1st jet(lowestQGL)',
+        'fold': 0
+}
+
+variables['lowestqgl_ptj2'] = {
+        'name': 'LowestQGLJet_pt2',
+        'range': (100,10,100),
+        'xaxis': 'p_{T} 2nd jet(lowestQGL)',
+        'fold': 0
+}
+
+# variables['qgl_j1_lowestqgl'] = {
+#     'name': 'Alt(Take(CleanJet_qgl, LowestQGLIdx), 0, -9999)',
+#     'range': (100, 0, 0.5),
+#     'xaxis': 'QGL value 1st jet (lowest QGL)',
+#     'fold': 2
+# }
+
+
+# variables['qgl_j2_lowestqgl'] = {
+#     'name': 'Alt(Take(CleanJet_qgl, LowestQGLIdx), 1, -9999)',
+#     'range': (100, 0, 0.5),
+#     'xaxis': 'QGL value 2nd jet (lowest QGL)',
+#     'fold': 2
+# }
+
+variables['qgl_j1_lowestqgl'] = {
+    'name': 'LowestQGLIdx.size() >= 1 ? CleanJet_qgl[LowestQGLIdx[0]] : -9999.0',
+    'range': (100, 0, 0.5),
+    'xaxis': 'QGL value 1st jet (lowest QGL)',
+    'fold': 2
+}
+
+variables['qgl_j2_lowestqgl'] = {
+    'name': 'LowestQGLIdx.size() >= 2 ? CleanJet_qgl[LowestQGLIdx[1]] : -9999.0',
+    'range': (100, 0, 0.5),
+    'xaxis': 'QGL value 2nd jet (lowest QGL)',
+    'fold': 2
+}
+
+variables['etaj1_lowestqgl'] = {
+        'name': 'LowestQGLJet_eta1',
+        'range': (100, -5, 5),
+        'xaxis': '#eta 1st jet (lowest QGL)',
+        'fold' :2
+}
+
+variables['etaj2_lowestqgl'] = {
+        'name': 'LowestQGLJet_eta2',
+        'range': (100, -5, 5),
+        'xaxis': '#eta 2nd jet (lowest QGL)',
+        'fold' :2
+}
+
+variables['dphilljet']  = {  'name': 'dphilljet',
+                        'range' : (100, 0, 3.5),
+                        'xaxis' : '#Delta#phi_{ll,j}',
+                        'fold'  : 2
+                        }
+
+variables['dphilljet_qgl']  = {  'name': 'dphilljet_qgl',
+                        'range' : (100, 0, 3.5),
+                        'xaxis' : '#Delta#phi_{ll,j} (lowest QGL)',
+                        'fold'  : 2
+                        }
+
+variables['dphilljetjet']  = {  'name': 'dphilljetjet',
+                        'range' : (100, 0, 3.5),
+                        'xaxis' : '#Delta#phi_{ll,jj}',
+                        'fold'  : 2
+                        }
+
+variables['dphilljetjet_qgl']  = {  'name': 'dphilljetjet_qgl',
+                        'range' : (100, 0, 3.5),
+                        'xaxis' : '#Delta#phi_{ll,jj} (lowest QGL)',
+                        'fold'  : 2
+                        }
+
+variables['mjj_qgl']      = {   'name': 'mjj_qgl',            #   variable name    
+                            'range' : (100, 0, 200),    #   variable range
+                            'xaxis' : 'm_{jj} [GeV]',  #   x axis name
+                            'fold' :0
+                        }
+
+variables['detajj_qgl']      = {   'name': 'detajj_qgl',            #   variable name    
+                            'range' : (100, 0.0, 9.0),    #   variable range
+                            'xaxis' : '#Delta#eta_{jj}',  #   x axis name
+                            'fold' :2
+                        }
+
+variables['dphijj_qgl']      = {   'name': 'dphijj_qgl',            #   variable name    
+                            'range' : (100, -3.5, 3.5),    #   variable range
+                            'xaxis' : '#Delta#phi_{jj}',  #   x axis name
+                            'fold' :2
+                        }
+
+variables['drjj_qgl']      = {   'name': 'drjj_qgl',            #   variable name    
+                            'range' : (100, 0.0, 9.0),    #   variable range
+                            'xaxis' : '#DeltaR_{jj}',  #   x axis name
+                            'fold' :2
+                        }
+
+variables['ptjj_qgl']      = {   'name': 'ptjj_qgl',            #   variable name    
+                            'range' : (100, 0, 200),    #   variable range
+                            'xaxis' : 'pt_{jj} [GeV]',  #   x axis name
+                            'fold' :0
+                        }
+
+# variables['ptjj']      = {   'name': 'ptjj',            #   variable name    
+#                             'range' : (100, 0, 200),    #   variable range
+#                             'xaxis' : 'pt_{jj} [GeV]',  #   x axis name
+#                             'fold' :0
+#                         }

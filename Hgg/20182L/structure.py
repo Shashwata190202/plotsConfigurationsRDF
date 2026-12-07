@@ -20,15 +20,15 @@ structure['Hgluglu'] = {
 }
 
 # qqZH + ggZH is an alternative to the inclusive Hgluglu: do not use them together (double counting)
-structure['qqZHgluglu'] = {
-    'isSignal' : 2,
-    'isData'   : 0,
-}
+# structure['qqZHgluglu'] = {
+#     'isSignal' : 2,
+#     'isData'   : 0,
+# }
 
-structure['ggZHgluglu'] = {
-    'isSignal' : 2,
-    'isData'   : 0,
-}
+# structure['ggZHgluglu'] = {
+#     'isSignal' : 2,
+#     'isData'   : 0,
+# }
 
 # Data
 structure['DATA']  = {

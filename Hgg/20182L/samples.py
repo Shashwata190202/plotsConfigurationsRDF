@@ -61,8 +61,17 @@ def addSubSampleWeights(samples, sampleName, subSampleName, weight):
 
 mcCommonWeight = 'XSWeight * SFweight2l * LepWPCut * LepWPSF * Jet_PUIDSF * btagSF * METFilter_MC * PromptGenLepMatch2l'
 
+## Signal samples
 
+files = nanoGetSampleFiles(mcDirectory, 'ZH_HToGluGlu_ZToLL-M125')
 
+samples["Hgluglu"] = {
+    "name": files,
+    "weight": mcCommonWeight,  #--> missing post processing
+    #"weight": 1,
+    #"weight": "baseW*genWeight*0.8839*0.08187*0.033658*3",
+    "FilesPerJob": 30,
+}
 
 #
 # The actual list of samples
@@ -80,12 +89,12 @@ files = nanoGetSampleFiles(mcDirectory, 'DYJetsToLL_M-10to50_NLO') | \
 samples['DY'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'FilesPerJob': 3,
-    'subsamples': {
-      #            definition          specific weight
-      'Low' : { 'cut' : 'mll<70',    'weight' :  '1.00'},
-      'High': { 'cut' : 'mll>70',    'weight' :  '1.00'}
-    }
+    'FilesPerJob': 10,
+    # 'subsamples': {
+    #   #            definition          specific weight
+    #   'Low' : { 'cut' : 'mll<70',    'weight' :  '1.00'},
+    #   'High': { 'cut' : 'mll>70',    'weight' :  '1.00'}
+    # }
 }
 
 
@@ -102,7 +111,7 @@ files = nanoGetSampleFiles(mcDirectory, 'TTTo2L2Nu') | \
 samples['top'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'FilesPerJob': 3,
+    'FilesPerJob': 10,
 }
 
 addSubSampleWeights (samples, 'top', 'TTTo2L2Nu', 'Top_pTrw')
@@ -192,46 +201,46 @@ for era, era_name in DataRun:
 #     --> mcCommonWeight not applied, and signal excluded from mcALL
 #
 
-signalDirectory = '/eos/user/a/amassiro/HIG/ZHggPostProc/Summer20UL18_106x_nAODv9_Full2018v9/MCFull2018v9/'
+# signalDirectory = '/eos/user/a/amassiro/HIG/ZHggPostProc/Summer20UL18_106x_nAODv9_Full2018v9/MCFull2018v9/'
 
-# the string "ZHgg" here is very important, since the root files that will be selected must have the format "nanoLatino_ZHgg__part*.root"
-files = nanoGetLocalSampleFiles(signalDirectory, 'ZHgg')
+# # the string "ZHgg" here is very important, since the root files that will be selected must have the format "nanoLatino_ZHgg__part*.root"
+# files = nanoGetLocalSampleFiles(signalDirectory, 'ZHgg')
 
-samples['Hgluglu'] = {
-    'name': files,
-    # 'weight': mcCommonWeight,  --> missing post processing
-    'weight': 'baseW*genWeight*0.8839*0.08187*0.033658*3',
-    'FilesPerJob': 1,
-}
-
-
-files = nanoGetLocalSampleFiles(signalDirectory, 'ZHllHgg')
-
-samples['qqZHgluglu'] = {
-    'name': files,
-    # 'weight': mcCommonWeight,  --> missing post processing
-    'weight': 'baseW*genWeight*0.7612*0.08187*0.033658*3',
-    'FilesPerJob': 200,
-}
+# samples['Hgluglu'] = {
+#     'name': files,
+#     # 'weight': mcCommonWeight,  --> missing post processing
+#     'weight': 'baseW*genWeight*0.8839*0.08187*0.033658*3',
+#     'FilesPerJob': 1,
+# }
 
 
-files = nanoGetLocalSampleFiles(signalDirectory, 'ggZHllHgg')
+# files = nanoGetLocalSampleFiles(signalDirectory, 'ZHllHgg')
 
-samples['ggZHgluglu'] = {
-    'name': files,
-    # 'weight': mcCommonWeight,  --> missing post processing
-    'weight': 'baseW*genWeight*0.1227*0.08187*0.033658*3',
-    'FilesPerJob': 200,
-}
+# samples['qqZHgluglu'] = {
+#     'name': files,
+#     # 'weight': mcCommonWeight,  --> missing post processing
+#     'weight': 'baseW*genWeight*0.7612*0.08187*0.033658*3',
+#     'FilesPerJob': 200,
+# }
 
-signalsNoPostProc = ['Hgluglu', 'qqZHgluglu', 'ggZHgluglu']
+
+# files = nanoGetLocalSampleFiles(signalDirectory, 'ggZHllHgg')
+
+# samples['ggZHgluglu'] = {
+#     'name': files,
+#     # 'weight': mcCommonWeight,  --> missing post processing
+#     'weight': 'baseW*genWeight*0.1227*0.08187*0.033658*3',
+#     'FilesPerJob': 200,
+# }
+
+# signalsNoPostProc = ['Hgluglu', 'qqZHgluglu', 'ggZHgluglu']
 
 
 #
 # Useful later on, like aliases.py, nuisances.py, ...
 #
 
-mcALL     = [skey for skey in samples if skey not in ['DATA', 'Fake_lep'] + signalsNoPostProc]
+mc     = [skey for skey in samples if skey not in ['DATA', 'Fake_lep']]
 ALL       = [skey for skey in samples]
 
 

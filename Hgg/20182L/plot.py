@@ -51,33 +51,33 @@ palette2 = {
 
 
 
-# groupPlot['DY']  = {
-#     'nameHR':'DY',
+groupPlot['DY']  = {
+    'nameHR':'DY',
+    'isSignal':0,
+    # 'color': palette2["DeadViolet"],
+    'color': 418, # kGreen+2
+    'samples':['DY'], #['Fake_lep_me', 'Fake_lep_em'],
+    'fill': 1001
+}
+
+
+# groupPlot['DY_Low']  = {
+#     'nameHR':'DY low mll',
 #     'isSignal':0,
 #     # 'color': palette2["DeadViolet"],
-#     'color': 418, # kGreen+2
-#     'samples':['DY'], #['Fake_lep_me', 'Fake_lep_em'],
+#     'color': 428, # kGreen+2+10
+#     'samples':['DY_Low'], #['Fake_lep_me', 'Fake_lep_em'],
 #     'fill': 1001
 # }
 
-
-groupPlot['DY_Low']  = {
-    'nameHR':'DY low mll',
-    'isSignal':0,
-    # 'color': palette2["DeadViolet"],
-    'color': 428, # kGreen+2+10
-    'samples':['DY_Low'], #['Fake_lep_me', 'Fake_lep_em'],
-    'fill': 1001
-}
-
-groupPlot['DY_High']  = {
-    'nameHR':'DY high mll',
-    'isSignal':0,
-    # 'color': palette2["DeadViolet"],
-    'color': 408, # kGreen+2-10
-    'samples':['DY_High'], #['Fake_lep_me', 'Fake_lep_em'],
-    'fill': 1001
-}
+# groupPlot['DY_High']  = {
+#     'nameHR':'DY high mll',
+#     'isSignal':0,
+#     # 'color': palette2["DeadViolet"],
+#     'color': 408, # kGreen+2-10
+#     'samples':['DY_High'], #['Fake_lep_me', 'Fake_lep_em'],
+#     'fill': 1001
+# }
 
 
 groupPlot['top']  = {
@@ -102,13 +102,13 @@ groupPlot['Hgluglu']  = {
     'fill': 1001
 }
 
-groupPlot['HglugluAlt']  = {
-    'nameHR':'H>gluglu (split) x 100',
-    'isSignal':3,
-    'color': 857, # kAzure -3
-    'samples':['ggZHgluglu', 'qqZHgluglu'],
-    'fill': 1001
-}
+# groupPlot['HglugluAlt']  = {
+#     'nameHR':'H>gluglu (split) x 100',
+#     'isSignal':3,
+#     'color': 857, # kAzure -3
+#     'samples':['ggZHgluglu', 'qqZHgluglu'],
+#     'fill': 1001
+# }
 
 
 # keys here must match keys in samples.py
@@ -120,26 +120,26 @@ plot['top']  = {
     'scale':1.0
 }
 
-# plot['DY']  = {
-#     'color':Green + 10,
+plot['DY']  = {
+    'color':Green + 10,
+    'isSignal':0,
+    'isData':0,
+    'scale':1.0
+}
+
+# plot['DY_High']  = {
+#     'color':Green + 15,
 #     'isSignal':0,
 #     'isData':0,
 #     'scale':1.0
 # }
 
-plot['DY_High']  = {
-    'color':Green + 15,
-    'isSignal':0,
-    'isData':0,
-    'scale':1.0
-}
-
-plot['DY_Low']  = {
-    'color':Green + 5,
-    'isSignal':0,
-    'isData':0,
-    'scale':1.0
-}
+# plot['DY_Low']  = {
+#     'color':Green + 5,
+#     'isSignal':0,
+#     'isData':0,
+#     'scale':1.0
+# }
 
 
 #
@@ -149,26 +149,26 @@ plot['DY_Low']  = {
 plot['Hgluglu']  = {
     'nameHR':'Hgluglu',
     'color': 632, # kRed
-    'isSignal':2,
+    'isSignal':1,
     'isData':0,
     'scale':100
 }
 
-plot['ggZHgluglu']  = {
-    'nameHR':'ggZHgluglu',
-    'color': 857, # kAzure -3
-    'isSignal':3,
-    'isData':0,
-    'scale':100
-}
+# plot['ggZHgluglu']  = {
+#     'nameHR':'ggZHgluglu',
+#     'color': 857, # kAzure -3
+#     'isSignal':3,
+#     'isData':0,
+#     'scale':100
+# }
 
-plot['qqZHgluglu']  = {
-    'nameHR':'qqZHgluglu',
-    'color': 856, # kAzure -4
-    'isSignal':3,
-    'isData':0,
-    'scale':100
-}
+# plot['qqZHgluglu']  = {
+#     'nameHR':'qqZHgluglu',
+#     'color': 856, # kAzure -4
+#     'isSignal':3,
+#     'isData':0,
+#     'scale':100
+# }
 
 
 ##Data
